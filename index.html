@@ -5,139 +5,62 @@
   <title>Rahul's Tech & AI Portfolio</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
+    /* 1. Keep padding inside total width so nothing overflows on mobile */
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: Arial, sans-serif;
       background-color: #f1f5f9;
       color: #1e293b;
       margin: 0;
       padding: 16px;
+      line-height: 1.5;
     }
 
     header {
       background-color: #0f172a;
       color: #ffffff;
-      padding: 20px;
+      padding: 24px 16px;
       border-radius: 12px;
       text-align: center;
+      margin-bottom: 16px;
     }
 
+    /* 2. FLEXBOX CONTAINER: Side-by-side on PC, stacked cleanly on Android */
+    main {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* 3. FLEX ITEMS: Responsive cards */
     section {
       background-color: #ffffff;
-      padding: 16px;
-      margin-top: 16px;
+      padding: 18px;
       border-radius: 12px;
+      flex: 1 1 280px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
     }
 
-    button {
-      background-color: #2563eb;
+    /* 4. CLEAN TABLE STYLING */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background-color: #0f172a;
       color: #ffffff;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 8px;
-      font-size: 16px;
+      text-align: left;
+      padding: 8px;
     }
-  </style>
-</head>
-<body>
 
-  <!-- LESSON 1 & 2: Main Heading, Intro, Lists & Links -->
-  <header>
-    <h1>Welcome to Rahul's Tech Journey</h1>
-    <p>Building full-stack web apps, deep AI agents, cybersecurity skills, and 3D game worlds—step by step.</p>
-    <p>Visit my code on <a href="https://github.com/zstrahul-lgtm" target="_blank" style="color: #38bdf8;">My GitHub Profile</a>.</p>
-  </header>
+    td {
+      border-bottom: 1px solid #cbd5e1;
+      padding: 8px;
+    }
 
-  <hr>
-
-  <main>
-    <!-- LESSON 2: Bullet & Numbered Lists -->
-    <section>
-      <h2>My Core Focus Areas</h2>
-      <ul>
-        <li>Artificial Intelligence & Custom Company Agents</li>
-        <li>Ethical Hacking & Security Defense</li>
-        <li>3D Game Graphics & Physics</li>
-      </ul>
-    </section>
-
-    <hr>
-
-    <!-- LESSON 4: HTML Table -->
-    <section>
-      <h2>My Learning Progress</h2>
-      <table border="1">
-        <tr>
-          <th>Lesson</th>
-          <th>Skill Mastered</th>
-          <th>Status</th>
-        </tr>
-        <tr>
-          <td>Lesson 1–2</td>
-          <td>GitHub, Headings, Lists & Links</td>
-          <td>Done</td>
-        </tr>
-        <tr>
-          <td>Lesson 3</td>
-          <td>HTML Contact Forms</td>
-          <td>Done</td>
-        </tr>
-        <tr>
-          <td>Lesson 4</td>
-          <td>HTML Tables & Semantic Tags</td>
-          <td>Done</td>
-        </tr>
-        <tr>
-          <td>Lesson 5–6</td>
-          <td>Media Iframes & Live Website Merge</td>
-          <td>Done</td>
-        </tr>
-      </table>
-    </section>
-
-    <hr>
-
-    <!-- LESSON 5: Embedded Media Iframe -->
-    <section>
-      <h2>Featured Video</h2>
-      <iframe
-        width="320"
-        height="180"
-        src="https://www.youtube.com/embed/aqz-KE-bpKQ"
-        title="Featured YouTube Video"
-        frameborder="0"
-        allowfullscreen>
-      </iframe>
-    </section>
-
-    <hr>
-
-    <!-- LESSON 3: HTML Contact Form -->
-    <section>
-      <h2>Contact Me</h2>
-      <form>
-        <label for="name">Your Name:</label><br>
-        <input type="text" id="name" name="name" placeholder="Enter your name" required>
-        <br><br>
-
-        <label for="email">Your Email:</label><br>
-        <input type="email" id="email" name="email" placeholder="Enter your email" required>
-        <br><br>
-
-        <label for="msg">Your Message:</label><br>
-        <textarea id="msg" name="message" placeholder="Write your message"></textarea>
-        <br><br>
-
-        <button type="submit">Send Message</button>
-      </form>
-    </section>
-  </main>
-
-  <hr>
-
-  <footer>
-    <p>Built by Rahul Kumar Shah on Android Chrome</p>
-  </footer>
-
-</body>
-  </html>
-  
+    /* 5. FULL-WIDTH MOBILE FORM INPUTS & VIDEO */
+    input, textarea
