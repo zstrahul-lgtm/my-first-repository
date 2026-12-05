@@ -28,6 +28,17 @@
       margin-bottom: 16px;
     }
 
+    /* Theme toggle button inside header */
+    #themeBtn {
+      background-color: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+      width: auto;
+      padding: 8px 16px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+
     /* 2. FLEXBOX CONTAINER: Side-by-side on PC, stacked cleanly on Android */
     main {
       display: flex;
@@ -71,3 +82,188 @@
       border-radius: 8px;
       font-family: Arial, sans-serif;
     }
+
+    iframe {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    button {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 20px;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    /* 6. LESSON 10: DARK MODE THEME STYLES */
+    body.dark-mode {
+      background-color: #020617;
+      color: #f8fafc;
+    }
+
+    body.dark-mode header {
+      background-color: #1e293b;
+      border: 1px solid #38bdf8;
+    }
+
+    body.dark-mode section {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #1e293b;
+    }
+
+    body.dark-mode td {
+      border-bottom: 1px solid #334155;
+    }
+
+    body.dark-mode input,
+    body.dark-mode textarea {
+      background-color: #1e293b;
+      color: #ffffff;
+      border: 1px solid #475569;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LESSON 1, 2 & 10: Main Heading, Intro, Links & Dark Mode Toggle -->
+  <header>
+    <h1>Welcome to Rahul's Tech Journey</h1>
+    <p>Building full-stack web apps, deep AI agents, cybersecurity skills, and 3D game worlds—step by step.</p>
+    <p>Visit my code on <a href="https://github.com/zstrahul-lgtm" target="_blank" style="color: #38bdf8;">My GitHub Profile</a>.</p>
+    <button id="themeBtn" type="button">Switch to Dark Mode</button>
+  </header>
+
+  <main>
+    <!-- LESSON 2: Bullet List -->
+    <section>
+      <h2>My Core Focus Areas</h2>
+      <ul>
+        <li>Artificial Intelligence & Custom Company Agents</li>
+        <li>Ethical Hacking & Security Defense</li>
+        <li>3D Game Graphics & Physics</li>
+      </ul>
+    </section>
+
+    <!-- LESSON 4: HTML Table -->
+    <section>
+      <h2>My Learning Progress</h2>
+      <table>
+        <tr>
+          <th>Lesson</th>
+          <th>Skill Mastered</th>
+          <th>Status</th>
+        </tr>
+        <tr>
+          <td>Lesson 1–2</td>
+          <td>GitHub, Headings, Lists & Links</td>
+          <td>Done</td>
+        </tr>
+        <tr>
+          <td>Lesson 3</td>
+          <td>HTML Contact Forms</td>
+          <td>Done</td>
+        </tr>
+        <tr>
+          <td>Lesson 4</td>
+          <td>HTML Tables & Semantic Tags</td>
+          <td>Done</td>
+        </tr>
+        <tr>
+          <td>Lesson 5–6</td>
+          <td>Media Iframes & Live Website Merge</td>
+          <td>Done</td>
+        </tr>
+        <tr>
+          <td>Lesson 7–8</td>
+          <td>CSS Box Model & Responsive Flexbox</td>
+          <td>Done</td>
+        </tr>
+        <tr>
+          <td>Lesson 9–10</td>
+          <td>JavaScript Form Reply & Dark Mode Toggle</td>
+          <td>Done</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- LESSON 5: Embedded Media Iframe -->
+    <section>
+      <h2>Featured Video</h2>
+      <iframe
+        width="320"
+        height="180"
+        src="https://www.youtube.com/embed/aqz-KE-bpKQ"
+        title="Featured YouTube Video"
+        frameborder="0"
+        allowfullscreen>
+      </iframe>
+    </section>
+
+    <!-- LESSON 3 + LESSON 9: Interactive HTML Contact Form -->
+    <section>
+      <h2>Contact Me</h2>
+      <form id="contactForm">
+        <label for="name">Your Name:</label><br>
+        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+        <br><br>
+
+        <label for="email">Your Email:</label><br>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+        <br><br>
+
+        <label for="msg">Your Message:</label><br>
+        <textarea id="msg" name="message" placeholder="Write your message"></textarea>
+        <br><br>
+
+        <button type="submit">Send Message</button>
+      </form>
+
+      <p id="formReply" style="color: #16a34a; font-weight: bold; margin-top: 12px;"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built by Rahul Kumar Shah on Android Chrome</p>
+  </footer>
+
+  <!-- LESSON 9 & 10: JavaScript Brain -->
+  <script>
+    // Lesson 9: Interactive Contact Form
+    const form = document.getElementById("contactForm");
+    const reply = document.getElementById("formReply");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+      const visitorName = document.getElementById("name").value;
+      reply.textContent = "Thank you, " + visitorName + "! Your message has been received.";
+      form.reset();
+    });
+
+    // Lesson 10: Dark Mode Toggle with if / else
+    const themeBtn = document.getElementById("themeBtn");
+
+    themeBtn.addEventListener("click", function() {
+      document.body.classList.toggle("dark-mode");
+
+      if (document.body.classList.contains("dark-mode")) {
+        themeBtn.textContent = "Switch to Light Mode";
+      } else {
+        themeBtn.textContent = "Switch to Dark Mode";
+      }
+    });
+  </script>
+
+</body>
+</html>
