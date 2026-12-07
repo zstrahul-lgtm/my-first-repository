@@ -28,7 +28,6 @@
       margin-bottom: 16px;
     }
 
-    /* Theme toggle button inside header */
     #themeBtn {
       background-color: #38bdf8;
       color: #0f172a;
@@ -53,6 +52,26 @@
       border-radius: 12px;
       flex: 1 1 280px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    /* LESSON 11: Dynamic Project Mini-Cards */
+    .project-card {
+      background-color: #f8fafc;
+      border-left: 4px solid #2563eb;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .project-tag {
+      display: inline-block;
+      background-color: #dbeafe;
+      color: #1e40af;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
     }
 
     /* 4. CLEAN TABLE STYLING */
@@ -123,6 +142,16 @@
       border: 1px solid #1e293b;
     }
 
+    body.dark-mode .project-card {
+      background-color: #1e293b;
+      border-left-color: #38bdf8;
+    }
+
+    body.dark-mode .project-tag {
+      background-color: #0284c7;
+      color: #ffffff;
+    }
+
     body.dark-mode td {
       border-bottom: 1px solid #334155;
     }
@@ -146,14 +175,10 @@
   </header>
 
   <main>
-    <!-- LESSON 2: Bullet List -->
+    <!-- LESSON 11: Dynamic JavaScript Array + Loop Container -->
     <section>
-      <h2>My Core Focus Areas</h2>
-      <ul>
-        <li>Artificial Intelligence & Custom Company Agents</li>
-        <li>Ethical Hacking & Security Defense</li>
-        <li>3D Game Graphics & Physics</li>
-      </ul>
+      <h2>My Projects & Focus Areas</h2>
+      <div id="projectList"></div>
     </section>
 
     <!-- LESSON 4: HTML Table -->
@@ -166,18 +191,8 @@
           <th>Status</th>
         </tr>
         <tr>
-          <td>Lesson 1–2</td>
-          <td>GitHub, Headings, Lists & Links</td>
-          <td>Done</td>
-        </tr>
-        <tr>
-          <td>Lesson 3</td>
-          <td>HTML Contact Forms</td>
-          <td>Done</td>
-        </tr>
-        <tr>
-          <td>Lesson 4</td>
-          <td>HTML Tables & Semantic Tags</td>
+          <td>Lesson 1–4</td>
+          <td>GitHub, HTML Forms, Tables & Semantic Tags</td>
           <td>Done</td>
         </tr>
         <tr>
@@ -192,7 +207,12 @@
         </tr>
         <tr>
           <td>Lesson 9–10</td>
-          <td>JavaScript Form Reply & Dark Mode Toggle</td>
+          <td>JS Contact Form & Dark Mode Toggle</td>
+          <td>Done</td>
+        </tr>
+        <tr>
+          <td>Lesson 11</td>
+          <td>JS Arrays, Objects & Dynamic Loop Cards</td>
           <td>Done</td>
         </tr>
       </table>
@@ -238,8 +258,38 @@
     <p>Built by Rahul Kumar Shah on Android Chrome</p>
   </footer>
 
-  <!-- LESSON 9 & 10: JavaScript Brain -->
+  <!-- LESSON 9, 10 & 11: JavaScript Brain -->
   <script>
+    // Lesson 11: Array of Project Objects rendered automatically by a Loop
+    const projects = [
+      {
+        title: "Custom Company AI Agent",
+        category: "Artificial Intelligence",
+        description: "Prompt-engineered workflow agent designed to automate business tasks."
+      },
+      {
+        title: "Security Defense Lab",
+        category: "Ethical Hacking",
+        description: "Vulnerability analysis and defensive web hardening checklists."
+      },
+      {
+        title: "3D Game World & Physics",
+        category: "Game Graphics",
+        description: "Interactive 3D environments inspired by GTA, PUBG, and Minecraft mechanics."
+      }
+    ];
+
+    const projectList = document.getElementById("projectList");
+
+    projects.forEach(function(project) {
+      projectList.innerHTML +=
+        "<div class='project-card'>" +
+          "<span class='project-tag'>" + project.category + "</span>" +
+          "<h3>" + project.title + "</h3>" +
+          "<p>" + project.description + "</p>" +
+        "</div>";
+    });
+
     // Lesson 9: Interactive Contact Form
     const form = document.getElementById("contactForm");
     const reply = document.getElementById("formReply");
