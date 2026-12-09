@@ -54,6 +54,11 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
     }
 
+    /* LESSON 12: Live Search Box spacing */
+    #searchBox {
+      margin-bottom: 12px;
+    }
+
     /* LESSON 11: Dynamic Project Mini-Cards */
     .project-card {
       background-color: #f8fafc;
@@ -175,9 +180,10 @@
   </header>
 
   <main>
-    <!-- LESSON 11: Dynamic JavaScript Array + Loop Container -->
+    <!-- LESSON 11 & 12: Live Search + Dynamic JavaScript Array + Loop Container -->
     <section>
       <h2>My Projects & Focus Areas</h2>
+      <input type="text" id="searchBox" placeholder="Search projects (e.g., AI, Hacking, 3D)...">
       <div id="projectList"></div>
     </section>
 
@@ -211,8 +217,8 @@
           <td>Done</td>
         </tr>
         <tr>
-          <td>Lesson 11</td>
-          <td>JS Arrays, Objects & Dynamic Loop Cards</td>
+          <td>Lesson 11–12</td>
+          <td>JS Arrays, Loops & Live .filter() Search</td>
           <td>Done</td>
         </tr>
       </table>
@@ -258,9 +264,9 @@
     <p>Built by Rahul Kumar Shah on Android Chrome</p>
   </footer>
 
-  <!-- LESSON 9, 10 & 11: JavaScript Brain -->
+  <!-- LESSON 9, 10, 11 & 12: JavaScript Brain -->
   <script>
-    // Lesson 11: Array of Project Objects rendered automatically by a Loop
+    // Lesson 11: Array of Project Objects
     const projects = [
       {
         title: "Custom Company AI Agent",
@@ -280,14 +286,43 @@
     ];
 
     const projectList = document.getElementById("projectList");
+    const searchBox = document.getElementById("searchBox");
 
-    projects.forEach(function(project) {
-      projectList.innerHTML +=
-        "<div class='project-card'>" +
-          "<span class='project-tag'>" + project.category + "</span>" +
-          "<h3>" + project.title + "</h3>" +
-          "<p>" + project.description + "</p>" +
-        "</div>";
+    // Lesson 11 + 12: Reusable function to render any list of projects
+    function renderProjects(list) {
+      projectList.innerHTML = "";
+
+      if (list.length === 0) {
+        projectList.innerHTML = "<p>No matching projects found.</p>";
+        return;
+      }
+
+      list.forEach(function(project) {
+        projectList.innerHTML +=
+          "<div class='project-card'>" +
+            "<span class='project-tag'>" + project.category + "</span>" +
+            "<h3>" + project.title + "</h3>" +
+            "<p>" + project.description + "</p>" +
+          "</div>";
+      });
+    }
+
+    // Show all projects when page first loads
+    renderProjects(projects);
+
+    // Lesson 12: Live search filtering on every keystroke
+    searchBox.addEventListener("input", function() {
+      const query = searchBox.value.toLowerCase();
+
+      const filtered = projects.filter(function(project) {
+        return (
+          project.title.toLowerCase().includes(query) ||
+          project.category.toLowerCase().includes(query) ||
+          project.description.toLowerCase().includes(query)
+        );
+      });
+
+      renderProjects(filtered);
     });
 
     // Lesson 9: Interactive Contact Form
