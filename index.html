@@ -217,8 +217,8 @@
           <td>Done</td>
         </tr>
         <tr>
-          <td>Lesson 11–12</td>
-          <td>JS Arrays, Loops & Live .filter() Search</td>
+          <td>Lesson 11–13</td>
+          <td>JS Arrays, .filter() Search & localStorage</td>
           <td>Done</td>
         </tr>
       </table>
@@ -264,7 +264,7 @@
     <p>Built by Rahul Kumar Shah on Android Chrome</p>
   </footer>
 
-  <!-- LESSON 9, 10, 11 & 12: JavaScript Brain -->
+  <!-- LESSON 9, 10, 11, 12 & 13: JavaScript Brain -->
   <script>
     // Lesson 11: Array of Project Objects
     const projects = [
@@ -336,16 +336,26 @@
       form.reset();
     });
 
-    // Lesson 10: Dark Mode Toggle with if / else
+    // Lesson 10 + 13: Persistent Dark Mode Toggle with localStorage
     const themeBtn = document.getElementById("themeBtn");
 
+    // Step 1 on Page Load: Check if 'dark' was previously saved in localStorage
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark") {
+      document.body.classList.add("dark-mode");
+      themeBtn.textContent = "Switch to Light Mode";
+    }
+
+    // Step 2 on Click: Toggle theme AND save the new choice into localStorage
     themeBtn.addEventListener("click", function() {
       document.body.classList.toggle("dark-mode");
 
       if (document.body.classList.contains("dark-mode")) {
         themeBtn.textContent = "Switch to Light Mode";
+        localStorage.setItem("theme", "dark");
       } else {
         themeBtn.textContent = "Switch to Dark Mode";
+        localStorage.setItem("theme", "light");
       }
     });
   </script>
